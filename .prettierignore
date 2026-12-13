@@ -1,0 +1,11 @@
+dist/
+.astro/
+.dbtpl/
+node_modules/
+pnpm-lock.yaml
+public/api/
+.agents/
+.claude/
+src/content/docs/
+examples/**/expected.txt
+examples/*/models/

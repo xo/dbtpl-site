@@ -1,0 +1,5 @@
+author.dbtpl.go
+book.dbtpl.go
+bookbyyear.dbtpl.go
+booktitle.dbtpl.go
+dbtpl.dbtpl.go

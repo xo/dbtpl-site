@@ -1,0 +1,476 @@
+{
+    "databases": [
+        {
+            "name": "ArangoDB",
+            "scheme": "arangodb",
+            "dialect": "arangodb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/arangodb",
+            "build": "default"
+        },
+        {
+            "name": "Amazon Athena",
+            "scheme": "athena",
+            "dialect": "athena",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/athena",
+            "build": "default"
+        },
+        {
+            "name": "Apache Avatica",
+            "scheme": "avatica",
+            "dialect": "avatica",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/xo/dbimp/avatica",
+            "build": "default"
+        },
+        {
+            "name": "Google BigQuery",
+            "scheme": "bigquery",
+            "dialect": "bigquery",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/xo/dbimp/bigquery",
+            "build": "default"
+        },
+        {
+            "name": "Apache Cassandra and ScyllaDB",
+            "scheme": "cassandra",
+            "dialect": "cassandra",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/cassandra",
+            "build": "default"
+        },
+        {
+            "name": "ClickHouse",
+            "scheme": "clickhouse",
+            "dialect": "clickhouse",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/clickhouse",
+            "build": "default"
+        },
+        {
+            "name": "CockroachDB",
+            "scheme": "cockroachdb",
+            "dialect": "cockroachdb",
+            "tier": "provisional",
+            "insert": "returning",
+            "upsert": "on-conflict",
+            "driver": "github.com/jackc/pgx/v5/stdlib",
+            "build": "default"
+        },
+        {
+            "name": "Azure Cosmos DB",
+            "scheme": "cosmos",
+            "dialect": "cosmos",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/cosmos",
+            "build": "default"
+        },
+        {
+            "name": "Couchbase",
+            "scheme": "couchbase",
+            "dialect": "couchbase",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/couchbase",
+            "build": "default"
+        },
+        {
+            "name": "CrateDB",
+            "scheme": "cratedb",
+            "dialect": "cratedb",
+            "tier": "provisional",
+            "insert": "returning",
+            "upsert": "on-conflict",
+            "driver": "github.com/jackc/pgx/v5/stdlib",
+            "build": "default"
+        },
+        {
+            "name": "Databend",
+            "scheme": "databend",
+            "dialect": "databend",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/databend",
+            "build": "default"
+        },
+        {
+            "name": "Databricks",
+            "scheme": "databricks",
+            "dialect": "databricks",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/xo/dbimp/databricks",
+            "build": "default"
+        },
+        {
+            "name": "Apache Drill",
+            "scheme": "drill",
+            "dialect": "drill",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/drill",
+            "build": "default"
+        },
+        {
+            "name": "Apache Druid",
+            "scheme": "druid",
+            "dialect": "druid",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/druid",
+            "build": "default"
+        },
+        {
+            "name": "DuckDB",
+            "scheme": "duckdb",
+            "dialect": "duckdb",
+            "tier": "tested",
+            "insert": "returning",
+            "upsert": "on-conflict",
+            "driver": "github.com/duckdb/duckdb-go/v2",
+            "build": "default"
+        },
+        {
+            "name": "Elasticsearch",
+            "scheme": "elasticsearch",
+            "dialect": "elasticsearch",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/elasticsearch",
+            "build": "default"
+        },
+        {
+            "name": "Exasol",
+            "scheme": "exasol",
+            "dialect": "exasol",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/xo/dbimp/exasol",
+            "build": "default"
+        },
+        {
+            "name": "Firebird",
+            "scheme": "firebirdsql",
+            "dialect": "firebirdsql",
+            "tier": "provisional",
+            "insert": "returning",
+            "upsert": "update-or-insert",
+            "driver": "github.com/nakagami/firebirdsql",
+            "build": "default"
+        },
+        {
+            "name": "SAP HANA",
+            "scheme": "hdb",
+            "dialect": "hdb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "upsert-with-primary-key",
+            "driver": "github.com/SAP/go-hdb/driver",
+            "build": "-tags hdb"
+        },
+        {
+            "name": "Apache Hive",
+            "scheme": "hive",
+            "dialect": "hive",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/hive",
+            "build": "default"
+        },
+        {
+            "name": "Apache Impala",
+            "scheme": "impala",
+            "dialect": "impala",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/hive",
+            "build": "default"
+        },
+        {
+            "name": "InfluxDB 3",
+            "scheme": "influxdb",
+            "dialect": "influxdb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/influxdb",
+            "build": "default"
+        },
+        {
+            "name": "InfluxDB (InfluxQL)",
+            "scheme": "influxql",
+            "dialect": "influxql",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/influxdb",
+            "build": "default"
+        },
+        {
+            "name": "libSQL",
+            "scheme": "libsql",
+            "dialect": "libsql",
+            "tier": "provisional",
+            "insert": "last-insert-id",
+            "upsert": "on-conflict",
+            "driver": "github.com/xo/dbimp/libsql",
+            "build": "default"
+        },
+        {
+            "name": "Alibaba MaxCompute",
+            "scheme": "maxcompute",
+            "dialect": "maxcompute",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/maxcompute",
+            "build": "default"
+        },
+        {
+            "name": "SingleStore",
+            "scheme": "memsql",
+            "dialect": "memsql",
+            "tier": "provisional",
+            "insert": "last-insert-id",
+            "upsert": "on-duplicate-key",
+            "driver": "github.com/go-sql-driver/mysql",
+            "build": "default"
+        },
+        {
+            "name": "SQLite3",
+            "scheme": "moderncsqlite",
+            "dialect": "sqlite3",
+            "tier": "tested",
+            "insert": "last-insert-id",
+            "upsert": "on-conflict",
+            "driver": "modernc.org/sqlite",
+            "build": "default"
+        },
+        {
+            "name": "MySQL and MariaDB",
+            "scheme": "mysql",
+            "dialect": "mysql",
+            "tier": "tested",
+            "insert": "last-insert-id",
+            "upsert": "on-duplicate-key",
+            "driver": "github.com/go-sql-driver/mysql",
+            "build": "default"
+        },
+        {
+            "name": "Neo4j",
+            "scheme": "neo4j",
+            "dialect": "neo4j",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/neo4j",
+            "build": "default"
+        },
+        {
+            "name": "OpenSearch",
+            "scheme": "opensearch",
+            "dialect": "opensearch",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/opensearch",
+            "build": "default"
+        },
+        {
+            "name": "Oracle Database",
+            "scheme": "oracle",
+            "dialect": "oracle",
+            "tier": "tested",
+            "insert": "returning-into",
+            "upsert": "merge",
+            "driver": "github.com/xo/oracle",
+            "build": "default"
+        },
+        {
+            "name": "PostgreSQL",
+            "scheme": "pgx",
+            "dialect": "postgres",
+            "tier": "tested",
+            "insert": "returning",
+            "upsert": "on-conflict",
+            "driver": "github.com/jackc/pgx/v5/stdlib",
+            "build": "default"
+        },
+        {
+            "name": "Presto",
+            "scheme": "presto",
+            "dialect": "presto",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/trino",
+            "build": "default"
+        },
+        {
+            "name": "QuestDB",
+            "scheme": "questdb",
+            "dialect": "questdb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/jackc/pgx/v5/stdlib",
+            "build": "default"
+        },
+        {
+            "name": "Amazon Redshift",
+            "scheme": "redshift",
+            "dialect": "redshift",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/jackc/pgx/v5/stdlib",
+            "build": "default"
+        },
+        {
+            "name": "rqlite",
+            "scheme": "rqlite",
+            "dialect": "rqlite",
+            "tier": "provisional",
+            "insert": "last-insert-id",
+            "upsert": "on-conflict",
+            "driver": "github.com/xo/dbimp/rqlite",
+            "build": "default"
+        },
+        {
+            "name": "Snowflake",
+            "scheme": "snowflake",
+            "dialect": "snowflake",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/xo/dbimp/snowflake",
+            "build": "default"
+        },
+        {
+            "name": "Apache Solr",
+            "scheme": "solr",
+            "dialect": "solr",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/solr",
+            "build": "default"
+        },
+        {
+            "name": "Google Cloud Spanner",
+            "scheme": "spanner",
+            "dialect": "spanner",
+            "tier": "provisional",
+            "insert": "then-return",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/spanner",
+            "build": "default"
+        },
+        {
+            "name": "Microsoft SQL Server",
+            "scheme": "sqlserver",
+            "dialect": "sqlserver",
+            "tier": "tested",
+            "insert": "scope-identity",
+            "upsert": "merge",
+            "driver": "github.com/microsoft/go-mssqldb",
+            "build": "default"
+        },
+        {
+            "name": "SurrealDB",
+            "scheme": "surrealdb",
+            "dialect": "surrealdb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/surrealdb",
+            "build": "default"
+        },
+        {
+            "name": "Alibaba Tablestore",
+            "scheme": "tablestore",
+            "dialect": "tablestore",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/tablestore",
+            "build": "default"
+        },
+        {
+            "name": "TiDB",
+            "scheme": "tidb",
+            "dialect": "tidb",
+            "tier": "provisional",
+            "insert": "last-insert-id",
+            "upsert": "on-duplicate-key",
+            "driver": "github.com/go-sql-driver/mysql",
+            "build": "default"
+        },
+        {
+            "name": "Trino",
+            "scheme": "trino",
+            "dialect": "trino",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/xo/dbimp/trino",
+            "build": "default"
+        },
+        {
+            "name": "Vertica",
+            "scheme": "vertica",
+            "dialect": "vertica",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "merge",
+            "driver": "github.com/vertica/vertica-sql-go",
+            "build": "default"
+        },
+        {
+            "name": "Vitess",
+            "scheme": "vitess",
+            "dialect": "vitess",
+            "tier": "provisional",
+            "insert": "last-insert-id",
+            "upsert": "on-duplicate-key",
+            "driver": "github.com/go-sql-driver/mysql",
+            "build": "default"
+        },
+        {
+            "name": "YDB",
+            "scheme": "ydb",
+            "dialect": "ydb",
+            "tier": "provisional",
+            "insert": "none",
+            "upsert": "none",
+            "driver": "github.com/ydb-platform/ydb-go-sdk/v3",
+            "build": "-tags ydb"
+        }
+    ],
+    "note": "Every database that dbtpl links, with its URL scheme, dbmeta dialect, tier, insert and upsert modes, Go driver and build tag. tested means that the booktest example of dbtpl was generated, built and run against the database.",
+    "source": "https://github.com/xo/dbtpl/blob/main/docs/DATABASES.md"
+}

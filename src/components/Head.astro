@@ -1,0 +1,82 @@
+---
+// Starlight's head, with what search engines and agents read: the link to the
+// Markdown twin of the page, the image of a link preview, and structured data
+// in JSON-LD. See docs/DISCOVERY.md.
+import Default from "@astrojs/starlight/components/Head.astro";
+
+const route = Astro.locals.starlightRoute;
+const entry = route.entry;
+const site = Astro.site ?? new URL("https://dbtpl.xoxo.sh");
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const url = new URL(path === "" ? "/" : path + "/", site).href;
+const image = new URL("/og.png", site).href;
+const isHome = entry.id === "index";
+
+const crumbs = [{ name: "dbtpl", url: new URL("/", site).href }];
+const parts = entry.id === "index" ? [] : entry.id.split("/");
+if (parts.length > 1) {
+  crumbs.push({ name: parts[0][0].toUpperCase() + parts[0].slice(1), url: "" });
+}
+if (!isHome) crumbs.push({ name: entry.data.title, url });
+
+const software = {
+  "@type": "SoftwareSourceCode",
+  name: "dbtpl",
+  description:
+    "A command line tool that reads a database schema or a SQL query and writes Go code, JSON, YAML, Graphviz and Mermaid diagrams and CREATE scripts from templates. It reaches 47 drivers.",
+  codeRepository: "https://github.com/xo/dbtpl",
+  programmingLanguage: "Go",
+  license: "https://opensource.org/license/mit",
+  url: new URL("/", site).href,
+  runtimePlatform: "Go",
+};
+
+const graph: Record<string, unknown>[] = [];
+if (isHome) {
+  graph.push({ ...software, "@context": undefined });
+} else {
+  graph.push({
+    "@type": "TechArticle",
+    headline: entry.data.title,
+    description: entry.data.description,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: "dbtpl", url: new URL("/", site).href },
+    about: {
+      "@type": "SoftwareSourceCode",
+      name: "dbtpl",
+      codeRepository: software.codeRepository,
+    },
+  });
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs
+      .filter((c) => c.url !== "")
+      .map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+  });
+}
+if (isHome) {
+  graph.push({
+    "@type": "WebSite",
+    name: "dbtpl",
+    url: new URL("/", site).href,
+    description: software.description,
+  });
+}
+const jsonld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="dbtpl: Go code from a database schema" />
+<meta property="og:site_name" content="dbtpl" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={image} />
+<script type="application/ld+json" set:html={jsonld} />

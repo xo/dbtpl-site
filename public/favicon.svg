@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>dbtpl</title>
+  <rect width="64" height="64" rx="14" fill="#5b21b6"/>
+  <!-- A database drum between the braces of a template. -->
+  <g fill="none" stroke="#f5f3ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="22" rx="10" ry="4" fill="#c4b5fd" stroke="#c4b5fd"/>
+    <path d="M22 22v19c0 2.200 4.500 4 10 4s10-1.800 10-4V22"/>
+    <path d="M22 31.500c0 2.200 4.500 4 10 4s10-1.800 10-4" opacity=".6"/>
+    <path d="M14 14c-3 0-4 1.500-4 4v8c0 2.500-1 4-3 6 2 2 3 3.500 3 6v8c0 2.500 1 4 4 4"/>
+    <path d="M50 14c3 0 4 1.500 4 4v8c0 2.500 1 4 3 6-2 2-3 3.500-3 6v8c0 2.500-1 4-4 4"/>
+  </g>
+</svg>

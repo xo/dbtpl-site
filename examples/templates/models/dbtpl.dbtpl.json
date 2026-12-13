@@ -1,0 +1,175 @@
+{
+  "schemas": [
+    {
+      "type": "sqlite3",
+      "name": "main",
+      "tables": [
+        {
+          "type": "table",
+          "name": "authors",
+          "columns": [
+            {
+              "name": "author_id",
+              "datatype": {
+                "type": "integer"
+              },
+              "is_primary": true,
+              "is_sequence": true
+            },
+            {
+              "name": "name",
+              "datatype": {
+                "type": "text"
+              }
+            }
+          ],
+          "primary_keys": [
+            {
+              "name": "author_id",
+              "datatype": {
+                "type": "integer"
+              },
+              "is_primary": true,
+              "is_sequence": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "authors_author_id_pkey",
+              "fields": [
+                {
+                  "name": "author_id",
+                  "datatype": {
+                    "type": "integer"
+                  },
+                  "is_primary": true,
+                  "is_sequence": true
+                }
+              ],
+              "is_unique": true,
+              "is_primary": true
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "name": "books",
+          "columns": [
+            {
+              "name": "book_id",
+              "datatype": {
+                "type": "integer"
+              },
+              "is_primary": true,
+              "is_sequence": true
+            },
+            {
+              "name": "author_id",
+              "datatype": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "isbn",
+              "datatype": {
+                "type": "text"
+              }
+            },
+            {
+              "name": "title",
+              "datatype": {
+                "type": "text"
+              }
+            },
+            {
+              "name": "year",
+              "datatype": {
+                "type": "integer"
+              }
+            }
+          ],
+          "primary_keys": [
+            {
+              "name": "book_id",
+              "datatype": {
+                "type": "integer"
+              },
+              "is_primary": true,
+              "is_sequence": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "books_title_idx",
+              "fields": [
+                {
+                  "name": "title",
+                  "datatype": {
+                    "type": "text"
+                  }
+                },
+                {
+                  "name": "year",
+                  "datatype": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "sqlite_autoindex_books_1",
+              "fields": [
+                {
+                  "name": "isbn",
+                  "datatype": {
+                    "type": "text"
+                  }
+                }
+              ],
+              "is_unique": true
+            },
+            {
+              "name": "books_book_id_pkey",
+              "fields": [
+                {
+                  "name": "book_id",
+                  "datatype": {
+                    "type": "integer"
+                  },
+                  "is_primary": true,
+                  "is_sequence": true
+                }
+              ],
+              "is_unique": true,
+              "is_primary": true
+            }
+          ],
+          "foreign_keys": [
+            {
+              "name": "fk_books_0",
+              "column": [
+                {
+                  "name": "author_id",
+                  "datatype": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "ref_table": "authors",
+              "ref_column": [
+                {
+                  "name": "author_id",
+                  "datatype": {
+                    "type": "integer"
+                  },
+                  "is_primary": true,
+                  "is_sequence": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
