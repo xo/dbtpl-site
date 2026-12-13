@@ -23,7 +23,7 @@ hero:
 
 <ul class="facts">
   <li><strong>47</strong><span>database drivers</span></li>
-  <li><strong>5</strong><span>built in templates</span></li>
+  <li><strong>6</strong><span>built in templates</span></li>
   <li><strong>2</strong><span>modes: schema and query</span></li>
   <li><strong>0</strong><span>ORM</span></li>
 </ul>
