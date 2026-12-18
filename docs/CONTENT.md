@@ -56,7 +56,7 @@ An example is a folder `examples/<name>/` that holds:
 | `app/main.go`  | optional. A program that uses the code in `models`, with its own `expected.txt` |
 
 `run.sh` makes the folder `models` first, because dbtpl writes only to a
-folder that exists. It reaches the database as `moderncsqlite:app.db`. The
+folder that exists. It reaches the database as `sqlite:app.db` (D11). The
 test runs it in a new folder that holds a copy of the inputs. `PATH` holds
 `dbtpl`, `go`, `/usr/bin` and `/bin`. The environment holds the C locale and
 the variables that Go needs, such as `HOME` and `GOCACHE`, and nothing else.

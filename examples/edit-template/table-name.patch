@@ -1,8 +1,8 @@
 --- tpl/schema.dbtpl.go.tpl
 +++ tpl/schema.dbtpl.go.tpl
-@@ -236,6 +236,11 @@
+@@ -275,6 +275,11 @@
  {{ end -}}
- }
+ {{ end -}}
  
 +// TableName returns the name of the table of [{{ $t.GoName }}].
 +func ({{ short $t }} *{{ $t.GoName }}) TableName() string {

@@ -25,7 +25,7 @@ Each example on this site is a folder in [examples](https://github.com/xo/dbtpl-
 
 - Make the output folder before you run dbtpl. dbtpl writes only to a folder that exists.
 - Keep `go` in `PATH` when you generate Go code.
-- Give the database as a URL. The scheme names the driver, such as `pgx`, `mysql`, `sqlserver` or `moderncsqlite`.
+- Give the database as a URL. The scheme names the driver, such as `pgx`, `mysql`, `sqlserver` or `sqlite`. A SQLite file can be `sqlite:app.db`, `file:app.db` or its path.
 - Use `-2` when a second run of dbtpl writes to a folder that already has `dbtpl.dbtpl.go`.
 - In query mode, write a parameter as `%%name type%%`, and name every computed column with `AS`.
 - Pass `-T` with a type name in query mode.

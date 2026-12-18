@@ -33,11 +33,11 @@ The schema mode writes the package file first, then the query mode adds to the s
 <!-- include examples/query/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models
-dbtpl query moderncsqlite:app.db -o models -M -B -2 \
+dbtpl schema sqlite:app.db -o models
+dbtpl query sqlite:app.db -o models -M -B -2 \
   -T BookByYear -F BooksSince < query.sql
 echo "SELECT title FROM books WHERE isbn = %%isbn string%%" |
-  dbtpl query moderncsqlite:app.db -o models -M -B -2 -1 -l \
+  dbtpl query sqlite:app.db -o models -M -B -2 -1 -l \
     -T BookTitle -F BookTitleByISBN
 ls models
 ```
@@ -63,6 +63,7 @@ package models
 
 import (
 	"context"
+	"iter"
 )
 
 // BookByYear represents a row from 'book_by_year'.
@@ -73,7 +74,7 @@ type BookByYear struct {
 }
 
 // BooksSince runs a custom query, returning results as [BookByYear].
-func BooksSince(ctx context.Context, db DB, year int) ([]*BookByYear, error) {
+func BooksSince(ctx context.Context, db DB, year int) iter.Seq2[*BookByYear, error] {
 	// query
 	const sqlstr = `SELECT ` +
 		`a.name AS author_name, ` +
@@ -84,26 +85,14 @@ func BooksSince(ctx context.Context, db DB, year int) ([]*BookByYear, error) {
 		`WHERE b.year >= $1 ` +
 		`ORDER BY b.year`
 	// run
-	logf(sqlstr, year)
-	rows, err := db.QueryContext(ctx, sqlstr, year)
-	if err != nil {
-		return nil, logerror(err)
-	}
-	defer rows.Close()
-	// load results
-	var res []*BookByYear
-	for rows.Next() {
-		var bby BookByYear
-		// scan
-		if err := rows.Scan(&bby.AuthorName, &bby.Title, &bby.Year); err != nil {
-			return nil, logerror(err)
+	scan := func(s rowScanner) (*BookByYear, error) {
+		var v BookByYear
+		if err := s.Scan(&v.AuthorName, &v.Title, &v.Year); err != nil {
+			return nil, err
 		}
-		res = append(res, &bby)
+		return &v, nil
 	}
-	if err := rows.Err(); err != nil {
-		return nil, logerror(err)
-	}
-	return res, nil
+	return queryRows(ctx, db, scan, sqlstr, year)
 }
 ```
 <!-- /include -->

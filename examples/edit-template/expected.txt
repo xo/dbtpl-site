@@ -1,2 +1,1 @@
 patching file tpl/schema.dbtpl.go.tpl
-Hunk #1 succeeded at 268 (offset 32 lines).

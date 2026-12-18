@@ -37,7 +37,7 @@ A plain build links the driver of every database in [the databases reference](/r
 - `-tags 'no_drivers pgx moderncsqlite'` links only the drivers that it names.
 - `-tags hdb` or `-tags ydb` adds SAP HANA or YDB.
 
-The DuckDB driver needs cgo, which needs a C compiler. With no C compiler, leave it out. Every SQLite URL opens the `moderncsqlite` driver, which reads SQLite in pure Go.
+The DuckDB driver needs cgo, which needs a C compiler. With no C compiler, leave it out. Every SQLite URL opens the `moderncsqlite` driver, which reads SQLite in pure Go. So `sqlite:app.db`, `file:app.db` and the path of the file all work.
 
 ```sh
 CGO_ENABLED=0 go install -tags no_duckdb github.com/xo/dbtpl@latest

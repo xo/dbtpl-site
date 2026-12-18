@@ -21,7 +21,7 @@ mkdir models tpl
 dbtpl dump -t yaml tpl
 ls tpl
 cat tpl/dbtpl.dbtpl.yaml.tpl
-dbtpl schema moderncsqlite:app.db -o models --src tpl
+dbtpl schema sqlite:app.db -o models --src tpl
 ```
 <!-- /include -->
 
@@ -60,9 +60,9 @@ This example adds a method `TableName` to the type of every table. The change is
 ```diff
 --- tpl/schema.dbtpl.go.tpl
 +++ tpl/schema.dbtpl.go.tpl
-@@ -236,6 +236,11 @@
+@@ -275,6 +275,11 @@
  {{ end -}}
- }
+ {{ end -}}
  
 +// TableName returns the name of the table of [{{ $t.GoName }}].
 +func ({{ short $t }} *{{ $t.GoName }}) TableName() string {
@@ -82,7 +82,7 @@ The script dumps the template, applies the patch, and generates the code from th
 mkdir models tpl
 dbtpl dump tpl
 patch -p0 < table-name.patch
-dbtpl schema moderncsqlite:app.db -o models --src tpl
+dbtpl schema sqlite:app.db -o models --src tpl
 ```
 <!-- /include -->
 

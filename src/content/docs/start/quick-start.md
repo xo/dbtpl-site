@@ -38,12 +38,12 @@ sqlite3 app.db < schema.sql
 
 ## Run dbtpl
 
-dbtpl writes only to a folder that exists, so make the folder first. Then give dbtpl the URL of the database. The scheme `moderncsqlite` opens a SQLite file with the pure Go driver.
+dbtpl writes only to a folder that exists, so make the folder first. Then give dbtpl the URL of the database. The URL `sqlite:app.db` opens the SQLite file `app.db` with the pure Go driver.
 
 <!-- include examples/quickstart/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models
+dbtpl schema sqlite:app.db -o models
 ls models
 ```
 <!-- /include -->
@@ -129,38 +129,19 @@ Each index gives a function. A unique index returns one row, and an index that i
 
 <!-- include examples/quickstart/models/book.dbtpl.go#decl:BooksByTitleYear -->
 ```go
-// BooksByTitleYear retrieves a row from 'books' as a [Book].
+// BooksByTitleYear returns an iterator over the rows of 'books' as [Book].
+// The iterator holds a connection until the loop ends. To run another query
+// for each row, read the rows with [Collect] first.
 //
 // Generated from index 'books_title_idx'.
-func BooksByTitleYear(ctx context.Context, db DB, title string, year int) ([]*Book, error) {
+func BooksByTitleYear(ctx context.Context, db DB, title string, year int) iter.Seq2[*Book, error] {
 	// query
 	const sqlstr = `SELECT ` +
 		`book_id, author_id, isbn, title, year ` +
 		`FROM books ` +
 		`WHERE title = $1 AND year = $2`
 	// run
-	logf(sqlstr, title, year)
-	rows, err := db.QueryContext(ctx, sqlstr, title, year)
-	if err != nil {
-		return nil, logerror(err)
-	}
-	defer rows.Close()
-	// process
-	var res []*Book
-	for rows.Next() {
-		b := Book{
-			_exists: true,
-		}
-		// scan
-		if err := rows.Scan(&b.BookID, &b.AuthorID, &b.Isbn, &b.Title, &b.Year); err != nil {
-			return nil, logerror(err)
-		}
-		res = append(res, &b)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, logerror(err)
-	}
-	return res, nil
+	return queryRows(ctx, db, scanBook, sqlstr, title, year)
 }
 ```
 <!-- /include -->

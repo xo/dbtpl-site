@@ -21,11 +21,11 @@ This script runs five of them against the schema of the [quick start](/start/qui
 <!-- include examples/templates/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models -t json
-dbtpl schema moderncsqlite:app.db -o models -t yaml
-dbtpl schema moderncsqlite:app.db -o models -t dot
-dbtpl schema moderncsqlite:app.db -o models -t mermaid
-dbtpl schema moderncsqlite:app.db -o models -t createdb --createdb-fmt ''
+dbtpl schema sqlite:app.db -o models -t json
+dbtpl schema sqlite:app.db -o models -t yaml
+dbtpl schema sqlite:app.db -o models -t dot
+dbtpl schema sqlite:app.db -o models -t mermaid
+dbtpl schema sqlite:app.db -o models -t createdb --createdb-fmt ''
 ls models
 ```
 <!-- /include -->

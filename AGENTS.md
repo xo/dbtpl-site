@@ -55,9 +55,9 @@ add a row for it or delete it.
    names. CI builds the `main` branch of `xo/dbtpl` (D4). Run a command
    before you show it. Never show output that dbtpl did not write.
 
-4. An example uses SQLite, with the scheme `moderncsqlite` and the file
-   `app.db`, so that its output is the same on every computer. It never uses
-   a live server or a clock.
+4. An example uses SQLite, with the URL `sqlite:app.db`, so that its output
+   is the same on every computer. It never uses a live server or a clock
+   (D11).
 
 5. A fact about the databases of dbtpl comes from the documents of dbtpl,
    through `<!-- generate -->`. Never copy a row of `docs/DATABASES.md` or a

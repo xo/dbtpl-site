@@ -79,7 +79,7 @@ The file name ends in `.tpl`. It defines `schema`, the partial that the Go file 
 <!-- include examples/markdown-template/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models --src markdown
+dbtpl schema sqlite:app.db -o models --src markdown
 ls models
 ```
 <!-- /include -->

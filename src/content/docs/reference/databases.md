@@ -82,7 +82,7 @@ The same table is at [/api/databases.json](/api/databases.json) as JSON.
 
 `provisional` means that dbmeta reads the database and dbtpl writes code for it, and nobody ran the generated code against it. Read the code before you use it, and test it against your database.
 
-The examples of this site run against SQLite with the `moderncsqlite` driver.
+The examples of this site run against SQLite with the URL `sqlite:app.db`. Every SQLite URL opens the `moderncsqlite` driver, such as `sqlite:app.db`, `sqlite:///abs/path/app.db`, `file:app.db` or the path of the file.
 
 ## Build with fewer drivers
 

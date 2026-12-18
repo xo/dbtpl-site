@@ -27,3 +27,4 @@ wrong.
 | [D8](D008-indexnow-sends-the-pages-after-each-publish.md)                  | IndexNow sends the pages after each publish                  | Proposed |
 | [D9](D009-the-site-is-at-https-dbtpl-xoxo-sh.md)                           | The site is at https://dbtpl.xoxo.sh                         | Proposed |
 | [D10](D010-the-mark-is-a-drum-between-template-braces.md)                  | The mark is a drum between template braces                   | Proposed |
+| [D11](D011-an-example-reaches-sqlite-as-sqlite-app-db.md)                  | An example reaches SQLite as sqlite:app.db                   | Decided  |

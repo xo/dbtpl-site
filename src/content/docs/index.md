@@ -60,7 +60,7 @@ One command reads it and writes a Go package:
 <!-- include examples/quickstart/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models
+dbtpl schema sqlite:app.db -o models
 ls models
 ```
 <!-- /include -->
@@ -104,14 +104,7 @@ func BookByIsbn(ctx context.Context, db DB, isbn string) (*Book, error) {
 		`FROM books ` +
 		`WHERE isbn = $1`
 	// run
-	logf(sqlstr, isbn)
-	b := Book{
-		_exists: true,
-	}
-	if err := db.QueryRowContext(ctx, sqlstr, isbn).Scan(&b.BookID, &b.AuthorID, &b.Isbn, &b.Title, &b.Year); err != nil {
-		return nil, logerror(err)
-	}
-	return &b, nil
+	return queryRow(ctx, db, scanBook, sqlstr, isbn)
 }
 ```
 <!-- /include -->

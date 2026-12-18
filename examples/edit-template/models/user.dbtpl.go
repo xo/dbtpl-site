@@ -16,6 +16,16 @@ type User struct {
 	_exists, _deleted bool
 }
 
+// scanUser reads a [User] from a row.
+func scanUser(s rowScanner) (*User, error) {
+	var v User
+	if err := s.Scan(&v.UserID, &v.Name, &v.CreatedAt, &v.ModifiedAt); err != nil {
+		return nil, err
+	}
+	v._exists = true
+	return &v, nil
+}
+
 // TableName returns the name of the table of [User].
 func (u *User) TableName() string {
 	return "users"
@@ -147,14 +157,7 @@ func UserByName(ctx context.Context, db DB, name string) (*User, error) {
 		`FROM users ` +
 		`WHERE name = $1`
 	// run
-	logf(sqlstr, name)
-	u := User{
-		_exists: true,
-	}
-	if err := db.QueryRowContext(ctx, sqlstr, name).Scan(&u.UserID, &u.Name, &u.CreatedAt, &u.ModifiedAt); err != nil {
-		return nil, logerror(err)
-	}
-	return &u, nil
+	return queryRow(ctx, db, scanUser, sqlstr, name)
 }
 
 // UserByUserID retrieves a row from 'users' as a [User].
@@ -167,12 +170,5 @@ func UserByUserID(ctx context.Context, db DB, userID int) (*User, error) {
 		`FROM users ` +
 		`WHERE user_id = $1`
 	// run
-	logf(sqlstr, userID)
-	u := User{
-		_exists: true,
-	}
-	if err := db.QueryRowContext(ctx, sqlstr, userID).Scan(&u.UserID, &u.Name, &u.CreatedAt, &u.ModifiedAt); err != nil {
-		return nil, logerror(err)
-	}
-	return &u, nil
+	return queryRow(ctx, db, scanUser, sqlstr, userID)
 }

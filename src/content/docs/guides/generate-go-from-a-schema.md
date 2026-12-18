@@ -11,7 +11,7 @@ sidebar:
 dbtpl schema <database url> -o <folder>
 ```
 
-The URL is the URL of [dburl](https://github.com/xo/dburl). Its scheme names the driver, such as `pgx`, `mysql`, `sqlserver` or `moderncsqlite`. Short forms such as `pg` and `my` work too. [The databases reference](/reference/databases/) lists every scheme.
+The URL is the URL of [dburl](https://github.com/xo/dburl). Its scheme names the driver, such as `pgx`, `mysql`, `sqlserver` or `sqlite`. Short forms such as `pg` and `my` work too. [The databases reference](/reference/databases/) lists every scheme.
 
 ## What dbtpl writes
 
@@ -44,7 +44,7 @@ The package takes the name of the output folder. `--go-pkg` sets another name. d
 <!-- include examples/initialism/run.sh -->
 ```sh
 mkdir models
-dbtpl schema moderncsqlite:app.db -o models \
+dbtpl schema sqlite:app.db -o models \
   --go-pkg store --go-initialism ISBN
 ```
 <!-- /include -->
@@ -61,14 +61,7 @@ func BookByISBN(ctx context.Context, db DB, isbn string) (*Book, error) {
 		`FROM books ` +
 		`WHERE isbn = $1`
 	// run
-	logf(sqlstr, isbn)
-	b := Book{
-		_exists: true,
-	}
-	if err := db.QueryRowContext(ctx, sqlstr, isbn).Scan(&b.BookID, &b.AuthorID, &b.ISBN, &b.Title, &b.Year); err != nil {
-		return nil, logerror(err)
-	}
-	return &b, nil
+	return queryRow(ctx, db, scanBook, sqlstr, isbn)
 }
 ```
 <!-- /include -->
