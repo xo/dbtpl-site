@@ -1,1 +1,5 @@
-book 1: Schemas in Practice (2024) by Grace Author
+book 1: Schemas in Practice (2024)
+edition 1: 978-0-00-000001-1
+edition 2: 978-0-00-000002-8
+978-0-00-000001-1 by Grace Author
+978-0-00-000002-8 by Grace Author

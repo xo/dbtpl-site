@@ -125,7 +125,7 @@ func (a *Author) Insert(ctx context.Context, db DB) error {
 ```
 <!-- /include -->
 
-Each index gives a function. A unique index returns one row, and an index that is not unique returns a slice. The index `books_title_idx` covers two columns, so its function takes two arguments:
+Each index gives a function. A unique index returns one row. An index that is not unique returns an iterator, an `iter.Seq2` that a `for` loop with `range` reads one row at a time. The index `books_title_idx` covers two columns, so its function takes two arguments:
 
 <!-- include examples/quickstart/models/book.dbtpl.go#decl:BooksByTitleYear -->
 ```go
@@ -186,34 +186,89 @@ func main() {
 	if err := a.Insert(ctx, db); err != nil {
 		log.Fatal(err)
 	}
-	b := &models.Book{
-		AuthorID: a.AuthorID,
-		Isbn:     "978-0-00-000001-1",
-		Title:    "Schemas in Practice",
-		Year:     2024,
-	}
-	if err := b.Insert(ctx, db); err != nil {
-		log.Fatal(err)
+	for _, isbn := range []string{"978-0-00-000001-1", "978-0-00-000002-8"} {
+		b := &models.Book{
+			AuthorID: a.AuthorID,
+			Isbn:     isbn,
+			Title:    "Schemas in Practice",
+			Year:     2024,
+		}
+		if err := b.Insert(ctx, db); err != nil {
+			log.Fatal(err)
+		}
 	}
 
-	// The unique index on isbn gives BookByIsbn, and the foreign key gives
-	// the method Author.
+	// The unique index on isbn gives BookByIsbn, which returns one book.
 	book, err := models.BookByIsbn(ctx, db, "978-0-00-000001-1")
 	if err != nil {
 		log.Fatal(err)
 	}
-	author, err := book.Author(ctx, db)
-	if err != nil {
+	fmt.Printf("book %d: %s (%d)\n", book.BookID, book.Title, book.Year)
+
+	if err := printEditions(ctx, db); err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("book %d: %s (%d) by %s\n", book.BookID, book.Title, book.Year, author.Name)
+	if err := printAuthors(ctx, db); err != nil {
+		log.Fatal(err)
+	}
 }
 ```
 <!-- /include -->
 
+`printEditions` reads the books of the index `books_title_idx` with a `for` loop. Each pass of the loop gives one row, or an error:
+
+<!-- include examples/quickstart/app/main.go#decl:printEditions -->
+```go
+// printEditions prints each book with a title and a year. The index on title
+// and year is not unique, so BooksByTitleYear returns an iterator, and the
+// loop reads one row at a time.
+func printEditions(ctx context.Context, db models.DB) error {
+	for book, err := range models.BooksByTitleYear(ctx, db, "Schemas in Practice", 2024) {
+		if err != nil {
+			return err
+		}
+		fmt.Printf("edition %d: %s\n", book.BookID, book.Isbn)
+	}
+	return nil
+}
+```
+<!-- /include -->
+
+The iterator holds its connection until the loop ends. A query inside the loop needs a second connection, and this database has only one. So `printAuthors` reads the rows into a slice with `Collect` first, and then reads the author of each book:
+
+<!-- include examples/quickstart/app/main.go#decl:printAuthors -->
+```go
+// printAuthors prints the author of each book. The iterator holds its
+// connection until the loop ends, and this database has one connection. So
+// Collect reads all the rows first, and the loop then runs a query for each
+// row.
+func printAuthors(ctx context.Context, db models.DB) error {
+	books, err := models.Collect(models.BooksByTitleYear(ctx, db, "Schemas in Practice", 2024))
+	if err != nil {
+		return err
+	}
+	for _, book := range books {
+		// The foreign key gives the method Author.
+		author, err := book.Author(ctx, db)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("%s by %s\n", book.Isbn, author.Name)
+	}
+	return nil
+}
+```
+<!-- /include -->
+
+The program prints:
+
 <!-- output examples/quickstart/app -->
 ```text
-book 1: Schemas in Practice (2024) by Grace Author
+book 1: Schemas in Practice (2024)
+edition 1: 978-0-00-000001-1
+edition 2: 978-0-00-000002-8
+978-0-00-000001-1 by Grace Author
+978-0-00-000002-8 by Grace Author
 ```
 <!-- /output -->
 

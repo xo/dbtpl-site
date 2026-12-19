@@ -112,6 +112,25 @@ func BookByIsbn(ctx context.Context, db DB, isbn string) (*Book, error) {
 ```
 <!-- /include -->
 
+The index on `title` and `year` is not unique, so its function returns an iterator. A program reads the rows with a `for` loop:
+
+<!-- include examples/quickstart/app/main.go#decl:printEditions -->
+```go
+// printEditions prints each book with a title and a year. The index on title
+// and year is not unique, so BooksByTitleYear returns an iterator, and the
+// loop reads one row at a time.
+func printEditions(ctx context.Context, db models.DB) error {
+	for book, err := range models.BooksByTitleYear(ctx, db, "Schemas in Practice", 2024) {
+		if err != nil {
+			return err
+		}
+		fmt.Printf("edition %d: %s\n", book.BookID, book.Isbn)
+	}
+	return nil
+}
+```
+<!-- /include -->
+
 Every example on this site is a folder in the [repository of the site](https://github.com/xo/dbtpl-site/tree/main/examples). A test runs each one against SQLite and compares the files that dbtpl writes with the files on the page. So the output on a page is real.
 
 ## Find what you need

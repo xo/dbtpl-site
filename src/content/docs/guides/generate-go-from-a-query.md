@@ -53,7 +53,7 @@ dbtpl.dbtpl.go
 ```
 <!-- /output -->
 
-The first query gives a struct and a function that returns a slice:
+The first query gives a struct and a function that returns an iterator over the rows. A `for` loop with `range` reads the rows one at a time, and `Collect` reads them all into a slice:
 
 <!-- include examples/query/models/bookbyyear.dbtpl.go -->
 ```go
@@ -101,7 +101,7 @@ func BooksSince(ctx context.Context, db DB, year int) iter.Seq2[*BookByYear, err
 
 ## Return one row or one value
 
-`-1` returns one row in place of a slice. `-l` returns the column itself when the result has one column, with no struct. The second query in the script uses both:
+`-1` returns one row in place of an iterator. `-l` returns the column itself when the result has one column, with no struct. The second query in the script uses both:
 
 <!-- include examples/query/models/booktitle.dbtpl.go#decl:BookTitleByISBN -->
 ```go

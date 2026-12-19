@@ -29,11 +29,11 @@ dbtpl.dbtpl.go
 | --- | --- |
 | a table | a struct with a field for each column, in `<table>.dbtpl.go` |
 | a primary key | the methods `Insert`, `Update`, `Save`, `Upsert`, `Delete`, `Exists` and `Deleted` |
-| an index | a function `<Type>By<Columns>`. A unique index returns one row, and another index returns a slice |
+| an index | a function `<Type>By<Columns>`. A unique index returns one row, and another index returns an iterator over its rows |
 | a foreign key | a method that reads the row that the key points to |
 | an enum | a Go type with a constant for each value |
 | a procedure or a function | a Go function that calls it |
-| the package | `dbtpl.dbtpl.go`, with the interface `DB`, the errors and the logger |
+| the package | `dbtpl.dbtpl.go`, with the interface `DB`, the errors, the logger and `Collect` |
 
 The SQL of `Insert` and `Upsert` changes with the database. PostgreSQL gets `RETURNING` and `ON CONFLICT`, and SQL Server gets `SCOPE_IDENTITY()` and `MERGE`. A database with no upsert statement gets no `Upsert` method. [The dialects reference](/reference/dialects/) lists each mode.
 
