@@ -28,3 +28,4 @@ wrong.
 | [D9](D009-the-site-is-at-https-dbtpl-xoxo-sh.md)                           | The site is at https://dbtpl.xoxo.sh                         | Proposed |
 | [D10](D010-the-mark-is-a-drum-between-template-braces.md)                  | The mark is a drum between template braces                   | Proposed |
 | [D11](D011-an-example-reaches-sqlite-as-sqlite-app-db.md)                  | An example reaches SQLite as sqlite:app.db                   | Decided  |
+| [D12](D012-every-page-has-the-layout-of-the-other-sites-of-xo.md)          | Every page has the layout of the other sites of xo           | Decided  |

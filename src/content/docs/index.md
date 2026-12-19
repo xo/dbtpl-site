@@ -1,8 +1,11 @@
 ---
 title: Go code from a database schema or a SQL query
 description: dbtpl reads a database schema or a SQL query and writes Go types and queries, JSON, YAML, Graphviz and Mermaid diagrams and CREATE scripts from templates that you can change.
-template: splash
 tableOfContents: false
+prev: false
+next:
+  link: /start/quick-start/
+  label: Quick start
 hero:
   tagline: Point dbtpl at a database. It reads the tables, the keys and the indexes, and writes Go code that you can read. The templates are yours to change.
   image:
