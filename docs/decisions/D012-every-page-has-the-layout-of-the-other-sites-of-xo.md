@@ -15,6 +15,8 @@ usql.app and hail.xoxo.sh have it, and this site follows them:
   On a phone, it is 5rem wide.
 - No page scrolls sideways on a phone. A wide table or a plain `pre` scrolls
   inside its own box.
+- No page has an "Edit page" link. The maintainers removed it on
+  2026-12-19, because the other sites have none.
 
 The rules for the columns come from `src/styles/site.css` of usql-site. The
 colors of this site do not change.
