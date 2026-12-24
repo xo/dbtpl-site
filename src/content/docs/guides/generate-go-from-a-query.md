@@ -133,7 +133,8 @@ func BookTitleByISBN(ctx context.Context, db DB, isbn string) (string, error) {
 
 For most databases, dbtpl makes a temporary view of the query, reads the columns of the view, and drops it. A view gives the declared type of each column and whether it can be NULL. SQLite takes another path. dbtpl runs the query so that it returns no row, and reads the types that the driver reports.
 
-Two rules follow for SQLite:
+SQLite declares no type for a computed column, so three rules follow for SQLite:
 
-- Give every column that is not a column of a table a name, with `AS`. dbtpl stops with an error for a column with no name.
-- A computed column, such as `count(*) AS n`, has no declared type, so dbtpl writes it as a `string`.
+- A call of a function that always returns the same type, such as `count(*)`, `length` or `avg`, takes that type. `count(*) AS n` gives an `int`.
+- Any other computed column, such as `sum(year)` or `price * 2`, is a `string`. To give it another type, use a `CAST`, such as `CAST(sum(year) AS INTEGER) AS total`.
+- Give a computed column a name with `AS`. A call with no `AS`, such as `count(*)`, takes the name of its function. For any other column with no usable name, such as `1+1`, dbtpl stops with an error.

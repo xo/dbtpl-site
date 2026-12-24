@@ -15,18 +15,6 @@ the README of dbtpl and from dbmeta. See steps 1 and 2 in
 A person with access to the DNS of `xoxo.sh` submits `sitemap-index.xml`. See
 steps 4 and 5 in [DISCOVERY.md](DISCOVERY.md).
 
-## W4. Issues of dbtpl that the examples found
-
-The examples found three behaviors of dbtpl that a maintainer of dbtpl can
-fix. The site works around each, and says so where it matters.
-
-- `dbtpl query` without `-T` writes the file `.dbtpl.go`, which a directory
-  listing hides.
-- `dbtpl query` panics in `camel` for a column of a SQLite query that has no
-  name, such as `count(*)` with no `AS`.
-- A computed column of a SQLite query, such as `CAST(count(*) AS INTEGER) AS
-n`, gets the Go type `string`, because the driver reports no type.
-
 ## W5. Examples against other databases
 
 Every example runs against SQLite. A page for PostgreSQL and one for MySQL,
