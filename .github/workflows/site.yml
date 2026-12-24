@@ -3,7 +3,8 @@
 # PAGES_ENABLED of the repository is true. See docs/DEPLOY.md.
 #
 # The examples run against dbtpl built from github.com/xo/dbtpl at DBTPL_REF,
-# so a change of dbtpl that changes an output fails here. See D4.
+# which is the tag of a release. When dbtpl makes a release, change the tag
+# here, as CONTRIBUTING.md says. See D13.
 name: site
 
 on:
@@ -16,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  DBTPL_REF: main
+  DBTPL_REF: v1.4.1
 
 concurrency:
   group: site-${{ github.ref }}

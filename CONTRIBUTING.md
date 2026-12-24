@@ -44,10 +44,12 @@ bash scripts/precommit.sh
 
 The last line says whether the change passes.
 
-## Follow a change of dbtpl
+## Follow a release of dbtpl
 
-CI builds the `main` branch of `xo/dbtpl`, so a change there that changes an
-output fails the check of this site. Then pull dbtpl, and run:
+CI builds the release of `xo/dbtpl` that `DBTPL_REF` names in
+`.github/workflows/site.yml` (D13). When dbtpl makes a release, set
+`DBTPL_REF` to its tag. Then check out the same tag in the folder that
+`DBTPL_SRC` names, and run:
 
 ```bash
 go test ./examples -update

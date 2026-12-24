@@ -52,8 +52,9 @@ add a row for it or delete it.
    the example, and what the commands print from `expected.txt` (D3).
 
 3. Every example runs with the dbtpl of the source tree that `DBTPL_SRC`
-   names. CI builds the `main` branch of `xo/dbtpl` (D4). Run a command
-   before you show it. Never show output that dbtpl did not write.
+   names. CI builds the release of `xo/dbtpl` that `DBTPL_REF` names
+   (D13). Run a command before you show it. Never show output that dbtpl did
+   not write.
 
 4. An example uses SQLite, with the URL `sqlite:app.db`, so that its output
    is the same on every computer. It never uses a live server or a clock
@@ -117,7 +118,7 @@ packages, `./cmd/...`, `./internal/...` and `./examples/...`, and never
 
 | Repository         | What it holds                                                 |
 | ------------------ | ------------------------------------------------------------- |
-| `xo/dbtpl`         | the generator that the site documents. CI builds its `main`   |
+| `xo/dbtpl`         | the generator that the site documents. CI builds a release    |
 | `xo/dbmeta`        | the library that reads the schema for dbtpl                   |
 | `xo/dburl`         | opens a database from a URL and names its driver and dialect  |
 | `xo/usql`          | a client for the same databases. dbtpl links the same drivers |

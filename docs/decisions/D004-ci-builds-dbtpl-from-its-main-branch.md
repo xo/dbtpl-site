@@ -1,6 +1,6 @@
 # D4. CI builds dbtpl from its main branch
 
-Status: Proposed.
+Status: Proposed. Amended by D13.
 
 The site documents changes of dbtpl that are not in a release yet: the move
 to dbmeta, the 49 drivers and the scheme `moderncsqlite`. `dbmeta-site` pins

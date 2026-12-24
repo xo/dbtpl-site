@@ -1,11 +1,47 @@
 ---
 title: Install dbtpl
-description: Install the dbtpl command with go install or from a release archive, and build it with fewer database drivers or with no C compiler.
+description: Install the dbtpl command with Homebrew, apt, dnf, go install or a release archive, and build it with fewer database drivers.
 sidebar:
   order: 1
 ---
 
 dbtpl is one binary. Install it in one of these ways.
+
+## With Homebrew
+
+On macOS and Linux, install dbtpl from the [`xo/xo` tap](https://github.com/xo/homebrew-xo):
+
+```sh
+brew install xo/xo/dbtpl
+```
+
+The formula builds dbtpl from source. It replaces the `xo` formula, so `brew upgrade` replaces an installed `xo` with `dbtpl`.
+
+## With apt
+
+On Debian and Ubuntu, install dbtpl from the apt repository at `apt.xoxo.sh`, for amd64 and arm64:
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/xo.gpg https://apt.xoxo.sh/dbtpl.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/xo.gpg] https://apt.xoxo.sh stable main' \
+  | sudo tee /etc/apt/sources.list.d/xo.list
+sudo apt update
+sudo apt install dbtpl
+```
+
+The repository holds the other programs of xo too. If you added it for another program, run only `sudo apt install dbtpl`. A second source for the same repository with another key file stops `apt update` with the error "Conflicting values set for option Signed-By".
+
+## With dnf
+
+On RHEL, Fedora and other systems that use dnf, install dbtpl from the RPM repository at `rpm.xoxo.sh`, for x86_64 and aarch64:
+
+```sh
+sudo curl -fsSLo /etc/yum.repos.d/dbtpl.repo https://rpm.xoxo.sh/dbtpl.repo
+sudo dnf install dbtpl
+```
+
+The apt and RPM repositories sign with the key whose fingerprint is `676217B50889051349CA59A528421EF60123BBBF`.
 
 ## With Go
 
@@ -13,12 +49,6 @@ You need Go 1.27.1 or later.
 
 ```sh
 go install github.com/xo/dbtpl@latest
-```
-
-This site follows the `main` branch of dbtpl. If it shows something that the latest release does not have, install from `main`:
-
-```sh
-go install github.com/xo/dbtpl@main
 ```
 
 ## From a release

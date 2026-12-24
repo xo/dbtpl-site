@@ -4,13 +4,6 @@ Work that is known and not done. Each item has a `W` number. An identifier is
 never reused and never renumbered. When an item is done, delete it and record
 anything decided in `docs/decisions/`.
 
-## W1. Pin dbtpl to a release
-
-CI builds the `main` branch of `xo/dbtpl`, because the changes that the site
-shows are not in a release yet (D4). When dbtpl makes a release, set
-`DBTPL_REF` in `.github/workflows/site.yml` to its tag, change the install
-page to `@latest`, and record the change in a decision.
-
 ## W2. Links to the site from the other repositories
 
 A maintainer sets the website field of `xo/dbtpl`, and links to the site from
