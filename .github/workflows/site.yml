@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  DBTPL_REF: v1.4.1
+  DBTPL_REF: v1.4.3
 
 concurrency:
   group: site-${{ github.ref }}
