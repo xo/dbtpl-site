@@ -25,9 +25,9 @@ Available Commands:
   version     show dbtpl version information
 
 Flags:
-  -v, --verbose   enable verbose output
-      --version   show version, then exit
-  -h, --help      show help, then exit
+  -v, --verbose  enable verbose output
+      --version  show version, then exit
+  -h, --help     show help, then exit
 
 Use "dbtpl [command] --help" for more information about a command.
 ```
@@ -50,13 +50,13 @@ Flags:
   -D, --debug                       debug generated code (writes generated code to disk without
                                     post processing)
   -k, --fk-mode string              foreign key resolution mode (default: smart)
-  -i, --include glob                include types
-  -e, --exclude glob                exclude types
+  -i, --include glob                include types (repeatable)
+  -e, --exclude glob                exclude types (repeatable)
   -j, --use-index-names             use index names as defined in schema for generated code
   -t, --template string             template type (default: go)
   -d, --src string                  template source directory
       --createdb-fmt string         fmt command
-      --createdb-fmt-opts string    fmt options
+      --createdb-fmt-opts string    fmt options (repeatable)
       --createdb-constraint         enable constraint name in output
       --createdb-escape string      escape mode <none|types|all> (default: none)
       --createdb-engine string      mysql table engine (default: InnoDB)
@@ -72,14 +72,14 @@ Flags:
       --go-int32 string             int32 type (default: int)
       --go-uint32 string            uint32 type (default: uint)
       --go-pkg string               package name
-      --go-tag string               build tags
-      --go-import string            package imports
+      --go-tag string               build tags (repeatable)
+      --go-import string            package imports (repeatable)
       --go-uuid string              uuid type package (default: uuid)
       --go-custom string            package name for custom types
       --go-conflict string          name conflict suffix (default: Val)
-      --go-initialism string        add initialism (e.g. ID, API, URI, ...)
-      --go-esc string               escape fields <none|schema|table|column|all> (default:
-                                    none)
+      --go-initialism string        add initialism (e.g. ID, API, URI, ...) (repeatable)
+      --go-esc string               escape fields <none|schema|table|column|all> (repeatable)
+                                    (default: none)
   -g, --go-field-tag string         field tag (default: json:"{{ .SQLName }}")
       --go-context string           context mode <only|disable|both> (default: only)
       --go-inject string            insert code into generated file headers
@@ -130,7 +130,7 @@ Flags:
   -t, --template string             template type (default: go)
   -d, --src string                  template source directory
       --createdb-fmt string         fmt command
-      --createdb-fmt-opts string    fmt options
+      --createdb-fmt-opts string    fmt options (repeatable)
       --createdb-constraint         enable constraint name in output
       --createdb-escape string      escape mode <none|types|all> (default: none)
       --createdb-engine string      mysql table engine (default: InnoDB)
@@ -146,14 +146,14 @@ Flags:
       --go-int32 string             int32 type (default: int)
       --go-uint32 string            uint32 type (default: uint)
       --go-pkg string               package name
-      --go-tag string               build tags
-      --go-import string            package imports
+      --go-tag string               build tags (repeatable)
+      --go-import string            package imports (repeatable)
       --go-uuid string              uuid type package (default: uuid)
       --go-custom string            package name for custom types
       --go-conflict string          name conflict suffix (default: Val)
-      --go-initialism string        add initialism (e.g. ID, API, URI, ...)
-      --go-esc string               escape fields <none|schema|table|column|all> (default:
-                                    none)
+      --go-initialism string        add initialism (e.g. ID, API, URI, ...) (repeatable)
+      --go-esc string               escape fields <none|schema|table|column|all> (repeatable)
+                                    (default: none)
   -g, --go-field-tag string         field tag (default: json:"{{ .SQLName }}")
       --go-context string           context mode <only|disable|both> (default: only)
       --go-inject string            insert code into generated file headers
